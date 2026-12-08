@@ -1,6 +1,6 @@
 package com.example.llogaritenoten.model;
 
-public enum Semester {
+public enum Semesters {
     S1,
     S2,
     S3,
