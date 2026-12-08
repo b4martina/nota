@@ -11,42 +11,27 @@ import java.util.Map;
 @Configuration
 public class CurriculumConfig {
    @Bean
-    public Map<University, Map<Faculty, Map<StudyPrograms , Map<Integer, List<Subject>>>>>
-    curricula (){
+    public Map<University, Map<Faculty, Map<StudyPrograms , Map<Integer, List<Subject>>>>> curricula (){
 
-       Map<Faculty,
-                       Map<StudyPrograms,
-                               Map<Integer, List<Subject>>>> unitir =
-               new HashMap<>();
+       Map<Faculty, Map<StudyPrograms,Map<Integer, List<Subject>>>> unitir = new HashMap<>();
 
+       Map<StudyPrograms,Map<Integer, List<Subject>>> facultyOfNaturalSciences = new HashMap<>();
 
-               Map<StudyPrograms,
-                       Map<Integer, List<Subject>>> facultyOfEconomics =
-               new HashMap<>();
+       Map<StudyPrograms,Map<Integer, List<Subject>>> facultyOfEconomics = new HashMap<>();
 
-       facultyOfEconomics.put(
-               StudyPrograms.FINANCE_UT,
-               FinanceUTCurriculum.getCurriculum()
-       );
+       facultyOfEconomics.put(StudyPrograms.FINANCE_UT, FinanceUTCurriculum.getCurriculum());
+        facultyOfNaturalSciences.put(StudyPrograms.INFORMATICS_UT, InformaticsFSHNUTCurriculum.getCurriculum());
 
-       unitir.put(
-               Faculty.FACULTY_OF_ECONOMICS,
-               facultyOfEconomics
-       );
+       unitir.put(Faculty.FACULTY_OF_ECONOMICS, facultyOfEconomics);
+       unitir.put(Faculty.FACULTY_OF_NATURAL_SCIENCES, facultyOfNaturalSciences);
+       Map<University, Map<Faculty, Map<StudyPrograms, Map<Integer, List<Subject>>>>> curricula = new HashMap<>();
 
-
-       Map<University,
-               Map<Faculty,
-                       Map<StudyPrograms,
-                               Map<Integer, List<Subject>>>>> curricula =
-               new HashMap<>();
-
-       curricula.put(
-               University.UNIVERSITY_OF_TIRANA,
-               unitir
-       );
+       curricula.put(University.UNIVERSITY_OF_TIRANA, unitir);
 
        return curricula;
+
+
+
    }}
 
 

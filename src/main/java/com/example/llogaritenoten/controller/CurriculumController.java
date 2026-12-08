@@ -3,36 +3,37 @@ package com.example.llogaritenoten.controller;
 
 import com.example.llogaritenoten.model.Faculty;
 import com.example.llogaritenoten.model.StudyPrograms;
-import com.example.llogaritenoten.model.Subject;
 import com.example.llogaritenoten.model.University;
 import com.example.llogaritenoten.service.CurriculumService;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
-@Controller
+@RestController
+@RequestMapping("/api/curriculum")
 public class CurriculumController {
     private final CurriculumService curriculumService;
     public CurriculumController(CurriculumService curriculumService) {
         this.curriculumService = curriculumService;}
 
     @GetMapping("/university")
-    public University getUniversity(){
+    public List <University> getUniversity(){
         return curriculumService.getAllUniversities();
     }
-    @GetMapping("/faculty")
-    public Faculty getFaculty(){
-        return curriculumService.getAllFaculties();
+
+    @GetMapping("/{university}/faculty")
+    public List<Faculty> getFaculty(@PathVariable University university){
+        return curriculumService.getAllFaculties(university);
     }
-    @GetMapping("/studyPrograms")
-    public StudyPrograms getStudyPrograms (){
-        return curriculumService.getStudyPRograms();
+
+
+    @GetMapping("/{university}/{faculty}/studyPrograms")
+    public List<StudyPrograms> getStudyPrograms (@PathVariable University university , @PathVariable Faculty faculty){
+        return curriculumService.getStudyPrograms(university, faculty);
     }
-    @GetMapping("/semesters")
+   /* @GetMapping("/semesters")
     public List<StudyPrograms> getSemesters (){
         return curriculumService.getSemesters();
     }
-
+*/
 }
