@@ -40,4 +40,24 @@ public class CurriculumService {
     }
 
 
-}
+    public List<Integer> getSemesters(University university, Faculty faculty, StudyPrograms studyPrograms) {
+        return new ArrayList<>(
+                curricula.get(university).get(faculty).get(studyPrograms).keySet()
+        );
+    }
+
+    public List<Subject> getSubjects(University university, Faculty faculty, StudyPrograms studyPrograms, List<Integer> semesters) {
+
+        List<Subject> subjects = new ArrayList<>();
+        for (Integer semester : semesters) {
+            subjects.addAll(
+                    curricula.get(university)
+                            .get(faculty)
+                            .get(studyPrograms)
+                            .get(semester)
+            );
+
+            //  return curricula.get(university).get(faculty).get(studyPrograms).get(semesters);
+    }
+        return subjects;
+}}
