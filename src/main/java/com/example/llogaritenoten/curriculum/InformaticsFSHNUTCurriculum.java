@@ -19,6 +19,17 @@ public class InformaticsFSHNUTCurriculum {
                 new Subject("Hyrje në Ekonomi", "Introduction to Economics", 5),
                 new Subject("Gjuhë e Huaj 1 (Anglisht)", "Foreign Language 1 (English)", 3)
         ));
+
+        semesters.put(6, List.of(
+                new Subject("Taksim Biznesi", "Business Taxation", 6),
+                new Subject("Kontabilitet Drejtimi", "Management Accounting", 6),
+                new Subject("Manaxhim Marketingu", "Marketing Management", 5),
+                new Subject("Lëndë me zgjedhje 3", "Elective Course 3", 4),
+                new Subject("Lëndë me zgjedhje 4", "Elective Course 4", 4),
+                new Subject("Praktika", "Internship", 4),
+                new Subject("Diplomë", "Thesis", 6)
+        ));
+
     return semesters;
     }
 }
