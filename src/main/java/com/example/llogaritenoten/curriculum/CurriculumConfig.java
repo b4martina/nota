@@ -20,7 +20,7 @@ public class CurriculumConfig {
        Map<StudyPrograms,Map<Integer, List<Subject>>> facultyOfEconomics = new HashMap<>();
 
        facultyOfEconomics.put(StudyPrograms.FINANCE_UT, FinanceUTCurriculum.getCurriculum());
-        facultyOfNaturalSciences.put(StudyPrograms.INFORMATICS_UT, InformaticsFSHNUTCurriculum.getCurriculum());
+       facultyOfNaturalSciences.put(StudyPrograms.INFORMATICS_UT, InformaticsFSHNUTCurriculum.getCurriculum());
 
        unitir.put(Faculty.FACULTY_OF_ECONOMICS, facultyOfEconomics);
        unitir.put(Faculty.FACULTY_OF_NATURAL_SCIENCES, facultyOfNaturalSciences);
@@ -29,8 +29,6 @@ public class CurriculumConfig {
        curricula.put(University.UNIVERSITY_OF_TIRANA, unitir);
 
        return curricula;
-
-
 
    }}
 
