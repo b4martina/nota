@@ -24,7 +24,6 @@ public class CurriculumConfig {
 
        unitir.put(Faculty.FACULTY_OF_ECONOMICS, facultyOfEconomics);
        unitir.put(Faculty.FACULTY_OF_NATURAL_SCIENCES, facultyOfNaturalSciences);
-
        Map<University, Map<Faculty, Map<StudyPrograms, Map<Integer, List<Subject>>>>> curricula = new HashMap<>();
 
 
