@@ -11,6 +11,6 @@ import lombok.NoArgsConstructor;
 public class Subject {
     private String subjectName;
     private String subjectNameE;
-    private int credits;
+    private double credits;
 
 }
